@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import AccountLink from "@/components/AccountLink";
 import CartLink from "@/components/CartLink";
 import { CartProvider } from "@/lib/cart";
 import "./globals.css";
@@ -24,7 +25,10 @@ export default function RootLayout({
             <a href="/" className="brand">
               Gadget Hub
             </a>
-            <CartLink />
+            <div className="header-actions">
+              <AccountLink />
+              <CartLink />
+            </div>
           </header>
           <main className="page">{children}</main>
         </CartProvider>

@@ -2,26 +2,40 @@
 
 An online store for phones, laptops, audio and wearables. Prices are in Indian rupees.
 
-Built with Next.js 14 (App Router) and TypeScript.
+Built with Next.js 14 (App Router), TypeScript and MongoDB.
 
 ## Running it
 
-```bash
-npm install
-npm run dev
-```
+1. Install packages:
 
-Open http://localhost:3000.
+   ```bash
+   npm install
+   ```
+
+2. Create a file named `.env.local` in the project folder with:
+
+   ```
+   MONGODB_URI=your MongoDB connection string
+   JWT_SECRET=any long random text, 16 characters or more
+   ```
+
+3. Start the app:
+
+   ```bash
+   npm run dev
+   ```
+
+Open http://localhost:3000. Never upload `.env.local` anywhere.
 
 ## What works so far
 
-- Home page with a product grid
-- Category filter using the URL (`/?category=Audio`)
-- Prices and discounts formatted for India
+- Product grid with category filter and search
+- Product pages
+- Cart that survives a page refresh
+- Sign up, log in and log out (passwords hashed with bcrypt, sessions in an httpOnly cookie)
 
 ## Planned
 
-- Product pages and search
-- MongoDB for products and orders
-- Login, cart and checkout with Razorpay
+- Checkout with Razorpay
+- Orders and order history
 - Admin dashboard
