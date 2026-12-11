@@ -30,6 +30,7 @@ export default function AccountLink() {
 
   return (
     <span className="account">
+      <Link href="/orders">Orders</Link>
       {user.name.split(" ")[0]}
       <button type="button" className="link-button" onClick={logout}>
         Log out

@@ -77,6 +77,9 @@ export default function CartPage() {
         {savings > 0 && (
           <p className="off">You save {formatPrice(savings)} on the printed price</p>
         )}
+        <Link href="/checkout" className="checkout-button">
+          Proceed to checkout
+        </Link>
       </div>
     </>
   );

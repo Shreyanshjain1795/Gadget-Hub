@@ -19,6 +19,9 @@ Built with Next.js 14 (App Router), TypeScript and MongoDB.
    JWT_SECRET=any long random text, 16 characters or more
    ```
 
+   Optional: add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (test keys, they start with `rzp_test_`)
+   to use the real Razorpay payment window. Without them checkout still works, with a button on the site standing in for the payment.
+
 3. Start the app:
 
    ```bash
@@ -33,9 +36,9 @@ Open http://localhost:3000. Never upload `.env.local` anywhere.
 - Product pages
 - Cart that survives a page refresh
 - Sign up, log in and log out (passwords hashed with bcrypt, sessions in an httpOnly cookie)
+- Checkout with Razorpay (test mode) or a built-in test payment when no keys are set. Prices are read from the database on the server and the payment signature is verified before an order counts as paid
+- Order history
 
 ## Planned
 
-- Checkout with Razorpay
-- Orders and order history
 - Admin dashboard

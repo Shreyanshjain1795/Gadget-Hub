@@ -16,7 +16,8 @@ type Action =
   | { type: "load"; lines: CartLine[] }
   | { type: "add"; id: string }
   | { type: "setQuantity"; id: string; quantity: number }
-  | { type: "remove"; id: string };
+  | { type: "remove"; id: string }
+  | { type: "clear" };
 
 const STORAGE_KEY = "gadget-hub-cart";
 const MAX_QUANTITY = 10;
@@ -44,6 +45,8 @@ function reducer(state: CartLine[], action: Action): CartLine[] {
       );
     case "remove":
       return state.filter((l) => l.id !== action.id);
+    case "clear":
+      return [];
   }
 }
 
@@ -58,6 +61,7 @@ type CartContextValue = {
   add: (id: string) => void;
   setQuantity: (id: string, quantity: number) => void;
   remove: (id: string) => void;
+  clear: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -151,6 +155,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setQuantity: (id, quantity) =>
         dispatch({ type: "setQuantity", id, quantity }),
       remove: (id) => dispatch({ type: "remove", id }),
+      clear: () => dispatch({ type: "clear" }),
     };
   }, [saved, ready, catalog, catalogLoaded]);
 
