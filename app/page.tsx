@@ -12,7 +12,7 @@ export default function Home({
   return (
     <>
       <section className="hero">
-       <h1>Find your next gadget.</h1>
+        <h1>Find your next gadget.</h1>
         <p className="muted">
           Phones, laptops, audio and wearables with the discount already applied.
         </p>
