@@ -21,7 +21,7 @@ export const categories: Category[] = [
   "Accessories",
 ];
 
-// Temporary data. Part 2 moves this into MongoDB.
+// Temporary data. It moves into MongoDB in a later step.
 export const products: Product[] = [
   {
     id: "p1",

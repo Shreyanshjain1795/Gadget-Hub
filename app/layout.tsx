@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import CartLink from "@/components/CartLink";
+import { CartProvider } from "@/lib/cart";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], display: "swap" });
@@ -17,12 +19,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={manrope.className}>
-        <header className="site-header">
-          <a href="/" className="brand">
-            Gadget Hub
-          </a>
-        </header>
-        <main className="page">{children}</main>
+        <CartProvider>
+          <header className="site-header">
+            <a href="/" className="brand">
+              Gadget Hub
+            </a>
+            <CartLink />
+          </header>
+          <main className="page">{children}</main>
+        </CartProvider>
       </body>
     </html>
   );

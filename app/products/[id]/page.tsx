@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import AddToCartButton from "@/components/AddToCartButton";
 import { getProductById, products } from "@/lib/products";
 import { discountPercent, formatPrice } from "@/lib/format";
 
@@ -38,6 +39,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             <span className="off">{off}% off</span>
           </p>
           <p>{product.description}</p>
+          <AddToCartButton productId={product.id} />
         </div>
       </div>
     </>

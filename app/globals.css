@@ -21,6 +21,9 @@ body {
 a { color: inherit; }
 
 .site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 1rem clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid var(--line);
   background: var(--surface);
@@ -192,3 +195,111 @@ a { color: inherit; }
 }
 
 .detail-price strong { font-size: 1.75rem; }
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cart-count {
+  min-width: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.cart-link:focus-visible,
+.add-to-cart button:focus-visible,
+.qty button:focus-visible,
+.link-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.add-to-cart { margin-top: 1.25rem; }
+
+.add-to-cart button {
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-to-cart p { margin: 0.75rem 0 0; font-size: 0.9rem; }
+.add-to-cart a { color: var(--accent); }
+
+.cart-list { list-style: none; margin: 1.5rem 0; padding: 0; }
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-art {
+  height: 4rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: flex-end;
+  padding: 0.4rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.cart-name a { font-weight: 700; text-decoration: none; }
+.cart-name p { margin: 0.2rem 0 0; font-size: 0.9rem; }
+
+.qty { display: flex; align-items: center; gap: 0.6rem; }
+
+.qty button {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cart-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  margin: 0;
+  min-width: 6rem;
+}
+
+.link-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.summary { text-align: right; }
+.summary p { margin: 0 0 0.25rem; }
+.summary strong { font-size: 1.5rem; margin-left: 0.5rem; }
+
+@media (max-width: 36rem) {
+  .cart-row { grid-template-columns: 4rem 1fr; }
+  .qty, .cart-total { grid-column: 2; align-items: flex-start; }
+}
