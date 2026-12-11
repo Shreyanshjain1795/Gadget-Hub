@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-type User = { id: string; name: string; email: string } | null;
+type User = { id: string; name: string; email: string; isAdmin?: boolean } | null;
 
 export default function AccountLink() {
   const [user, setUser] = useState<User>(null);
@@ -30,6 +30,7 @@ export default function AccountLink() {
 
   return (
     <span className="account">
+      {user.isAdmin && <Link href="/admin">Admin</Link>}
       <Link href="/orders">Orders</Link>
       {user.name.split(" ")[0]}
       <button type="button" className="link-button" onClick={logout}>

@@ -17,6 +17,7 @@ Built with Next.js 14 (App Router), TypeScript and MongoDB.
    ```
    MONGODB_URI=your MongoDB connection string
    JWT_SECRET=any long random text, 16 characters or more
+   ADMIN_EMAIL=the email you registered with, to get the admin dashboard
    ```
 
    Optional: add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (test keys, they start with `rzp_test_`)
@@ -38,7 +39,4 @@ Open http://localhost:3000. Never upload `.env.local` anywhere.
 - Sign up, log in and log out (passwords hashed with bcrypt, sessions in an httpOnly cookie)
 - Checkout with Razorpay (test mode) or a built-in test payment when no keys are set. Prices are read from the database on the server and the payment signature is verified before an order counts as paid
 - Order history
-
-## Planned
-
-- Admin dashboard
+- Admin dashboard (add, edit and delete products, see all orders and revenue). The admin is the account whose email matches `ADMIN_EMAIL`, and every admin API checks this on the server

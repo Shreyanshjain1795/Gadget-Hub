@@ -33,6 +33,13 @@ export async function createSession(userId: string) {
   });
 }
 
+// The admin is whoever registered with the email set in ADMIN_EMAIL.
+// It lives in the server environment, so nobody can promote themselves from the browser.
+export function isAdminEmail(email: string): boolean {
+  const admin = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  return Boolean(admin) && email.toLowerCase() === admin;
+}
+
 export function destroySession() {
   cookies().delete(COOKIE_NAME);
 }
@@ -49,7 +56,12 @@ export async function getCurrentUser() {
     const user = await User.findById(payload.sub).lean();
     if (!user) return null;
 
-    return { id: String(user._id), name: user.name, email: user.email };
+    return {
+      id: String(user._id),
+      name: user.name,
+      email: user.email,
+      isAdmin: isAdminEmail(user.email),
+    };
   } catch {
     // Expired, tampered or malformed token: treat as logged out.
     return null;
