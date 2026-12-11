@@ -121,7 +121,21 @@ export const products: Product[] = [
   },
 ];
 
-export function getProductsByCategory(category?: string): Product[] {
-  if (!category) return products;
-  return products.filter((p) => p.category === category);
+export function filterProducts(options: {
+  category?: string;
+  query?: string;
+}): Product[] {
+  const query = options.query?.trim().toLowerCase();
+
+  return products.filter((p) => {
+    if (options.category && p.category !== options.category) return false;
+    if (!query) return true;
+    return [p.name, p.brand, p.description].some((text) =>
+      text.toLowerCase().includes(query)
+    );
+  });
+}
+
+export function getProductById(id: string): Product | undefined {
+  return products.find((p) => p.id === id);
 }

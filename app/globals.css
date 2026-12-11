@@ -122,3 +122,73 @@ a { color: inherit; }
 
 .price-row strong { font-size: 1.15rem; }
 .off { color: var(--sale); font-weight: 700; font-size: 0.85rem; }
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 28rem;
+  margin-bottom: 1rem;
+}
+
+.search input {
+  flex: 1;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.search button {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search input:focus-visible,
+.search button:focus-visible,
+.card-link:focus-visible,
+.back:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card-link { text-decoration: none; display: block; }
+.card-link:hover .card { border-color: var(--accent); }
+
+.back { display: inline-block; margin-bottom: 1.5rem; color: var(--accent); }
+
+.detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.detail-art {
+  min-height: 18rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+
+.detail-art span {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.detail-info h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+}
+
+.detail-price strong { font-size: 1.75rem; }

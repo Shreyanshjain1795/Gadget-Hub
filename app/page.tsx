@@ -1,13 +1,20 @@
 import ProductCard from "@/components/ProductCard";
-import { categories, getProductsByCategory } from "@/lib/products";
+import { categories, filterProducts } from "@/lib/products";
 
-export default function Home({
-  searchParams,
-}: {
-  searchParams: { category?: string };
-}) {
-  const active = searchParams.category;
-  const items = getProductsByCategory(active);
+type SearchParams = { category?: string; q?: string };
+
+// Builds a link that keeps the current search word when the category changes.
+function buildHref(category?: string, q?: string): string {
+  const params = new URLSearchParams();
+  if (category) params.set("category", category);
+  if (q) params.set("q", q);
+  const qs = params.toString();
+  return qs ? `/?${qs}` : "/";
+}
+
+export default function Home({ searchParams }: { searchParams: SearchParams }) {
+  const { category, q } = searchParams;
+  const items = filterProducts({ category, query: q });
 
   return (
     <>
@@ -18,15 +25,27 @@ export default function Home({
         </p>
       </section>
 
+      <form action="/" className="search" role="search">
+        <input
+          type="search"
+          name="q"
+          defaultValue={q}
+          placeholder="Search by name or brand"
+          aria-label="Search products"
+        />
+        {category && <input type="hidden" name="category" value={category} />}
+        <button type="submit">Search</button>
+      </form>
+
       <nav className="filters" aria-label="Categories">
-        <a href="/" aria-current={!active ? "page" : undefined}>
+        <a href={buildHref(undefined, q)} aria-current={!category ? "page" : undefined}>
           All
         </a>
         {categories.map((c) => (
           <a
             key={c}
-            href={`/?category=${c}`}
-            aria-current={active === c ? "page" : undefined}
+            href={buildHref(c, q)}
+            aria-current={category === c ? "page" : undefined}
           >
             {c}
           </a>
@@ -34,7 +53,10 @@ export default function Home({
       </nav>
 
       {items.length === 0 ? (
-        <p className="muted">No products in this category yet.</p>
+        <p className="muted">
+          Nothing matches{q ? <> &ldquo;{q}&rdquo;</> : " this filter"}. Try
+          another word, or <a href="/">clear the search</a>.
+        </p>
       ) : (
         <section className="grid">
           {items.map((p) => (
