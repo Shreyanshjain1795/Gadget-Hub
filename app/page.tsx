@@ -1,5 +1,6 @@
 import ProductCard from "@/components/ProductCard";
-import { categories, filterProducts } from "@/lib/products";
+import { categories } from "@/lib/products";
+import { filterProducts } from "@/lib/product-queries";
 
 type SearchParams = { category?: string; q?: string };
 
@@ -12,9 +13,11 @@ function buildHref(category?: string, q?: string): string {
   return qs ? `/?${qs}` : "/";
 }
 
-export default function Home({ searchParams }: { searchParams: SearchParams }) {
+export const dynamic = "force-dynamic";
+
+export default async function Home({ searchParams }: { searchParams: SearchParams }) {
   const { category, q } = searchParams;
-  const items = filterProducts({ category, query: q });
+  const items = await filterProducts({ category, query: q });
 
   return (
     <>

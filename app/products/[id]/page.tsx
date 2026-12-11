@@ -1,14 +1,12 @@
 import { notFound } from "next/navigation";
 import AddToCartButton from "@/components/AddToCartButton";
-import { getProductById, products } from "@/lib/products";
+import { getProductById } from "@/lib/product-queries";
 import { discountPercent, formatPrice } from "@/lib/format";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ id: p.id }));
-}
+export const dynamic = "force-dynamic";
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-  const product = getProductById(params.id);
+export default async function ProductPage({ params }: { params: { id: string } }) {
+  const product = await getProductById(params.id);
 
   // An unknown id shows the 404 page instead of crashing.
   if (!product) notFound();
